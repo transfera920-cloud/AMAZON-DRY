@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import {SummaryField} from './components/UpgradeSections';
 import { HomeTab } from './components/HomeTab';
 import { CurriculumTab } from './components/CurriculumTab';
 import { ScenarioTab } from './components/ScenarioTab';
@@ -81,7 +82,7 @@ export default function App() {
         </div>
       </main>
 
-      <Footer />
+      <SummaryField /><Footer />
     </div>
   );
 }

@@ -132,6 +132,7 @@ const prerenderHtml = `
   </div>
 `;
 
+const extraHtml = `<section><h2>領隊現場</h2><p>乾燥不是靠一件防水衣，而是靠分區、隔離、操作與決策。寧冷勿汗，睡袋乾衣 Zone Z 三層防護，手濕不碰。前庭炊事保持最大通風防一氧化碳。乾燥核心失守就撤退評估。</p><h2>常見問題</h2><h3>帳篷反潮怎麼辦？</h3><p>保持通風、隔離濕裝備。</p><h3>可以在前庭煮飯嗎？</h3><p>優先帳外通風處，前庭須最大通風全程看管。</p><h3>如何預防失溫？</h3><p>守住乾燥核心，濕了主動說，及早換乾衣。</p><h2>作者</h2><p>林裕彥，亞馬遜國家山岳協會領隊，超過 10 年帶隊經驗，持山域嚮導專業人員證書（編號 114TG040046）、紅十字會 BLS、WAFA（編號 WAFA115026）。</p></section>`;
 // Inject into #root
 const rootMarker = '<div id="root">';
 if (htmlContent.includes(rootMarker)) {
@@ -141,7 +142,7 @@ if (htmlContent.includes(rootMarker)) {
   // Replace content of #root
   htmlContent =
     htmlContent.substring(0, rootIndex + rootMarker.length) +
-    prerenderHtml +
+    prerenderHtml + extraHtml +
     htmlContent.substring(afterRoot);
 
   // Write to all target paths (e.g. dist/chapter24/index.html)
