@@ -7,8 +7,6 @@ export const ScenarioTab: React.FC = () => {
   // Answers state: key `${scenarioId}_${questionId}` -> chosen option index
   const [userAnswers, setUserAnswers] = useState<Record<string, number>>({});
 
-  const currentScenario = SCENARIOS.find((s) => s.id === activeScenarioId) || SCENARIOS[0];
-
   const handleSelectOption = (scenarioId: string, questionId: number, optionIndex: number) => {
     setUserAnswers((prev) => ({
       ...prev,
@@ -27,7 +25,7 @@ export const ScenarioTab: React.FC = () => {
   const handleResetAllInScenario = (scenarioId: string) => {
     setUserAnswers((prev) => {
       const next = { ...prev };
-      currentScenario.questions.forEach((q) => {
+      SCENARIOS.find((s) => s.id === scenarioId)?.questions.forEach((q) => {
         delete next[`${scenarioId}_${q.id}`];
       });
       return next;
@@ -76,8 +74,9 @@ export const ScenarioTab: React.FC = () => {
         </div>
       </div>
 
-      {/* Current Scenario Card */}
-      <div className="rounded-2xl bg-[#0f2019] border border-[#1e3b30] p-6 sm:p-8 space-y-6">
+      {/* 全部案例都寫進 HTML，只顯示目前選取的案例 */}
+      {SCENARIOS.map((currentScenario) => (
+      <div key={currentScenario.id} hidden={currentScenario.id !== activeScenarioId} className="rounded-2xl bg-[#0f2019] border border-[#1e3b30] p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-[#1e3b30] pb-6">
           <div className="space-y-2">
             <div className="flex items-center gap-2">
@@ -188,8 +187,9 @@ export const ScenarioTab: React.FC = () => {
                 </div>
 
                 {/* Explanation Box - displayed immediately after answering */}
-                {isAnswered && (
+                {(
                   <div
+                    hidden={!isAnswered}
                     className={`mt-4 p-4 rounded-xl border text-xs leading-relaxed space-y-1.5 transition-all ${
                       isCorrect
                         ? 'bg-[#16a34a]/10 border-[#16a34a]/40 text-[#f0f6f2]'
@@ -217,6 +217,7 @@ export const ScenarioTab: React.FC = () => {
           })}
         </div>
       </div>
+      ))}
     </div>
   );
 };

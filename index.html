@@ -28,52 +28,109 @@
 
     <!-- Schema.org JSON-LD -->
     <script type="application/ld+json">
-    [
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "登山全域乾燥管理實務教案",
+    "description": "亞馬遜國家山岳協會登山全域乾燥管理實務教案：涵蓋登山行進防線、營地乾燥分區（Z/A/B/C/D）、水分帳本、帳篷防潮與防污染解除實務，確保多日縱走極致乾爽與安全。",
+    "provider": {
+      "@type": "Organization",
+      "name": "亞馬遜國家山岳協會",
+      "url": "https://amazon-hike.com/"
+    },
+    "url": "https://amazon-hike.com/chapter24/",
+    "inLanguage": "zh-Hant",
+    "author": {
+      "@type": "Person",
+      "name": "林裕彥",
+      "jobTitle": "亞馬遜國家山岳協會領隊"
+    },
+    "dateModified": "2026-12-13"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
       {
-        "@context": "https://schema.org",
-        "@type": "Course",
-        "name": "登山全域乾燥管理實務教案",
-        "description": "亞馬遜國家山岳協會登山全域乾燥管理實務教案：涵蓋登山行進防線、營地乾燥分區（Z/A/B/C/D）、水分帳本、帳篷防潮與防污染解除實務，確保多日縱走極致乾爽與安全。",
-        "provider": {
-          "@type": "Organization",
-          "name": "亞馬遜國家山岳協會",
-          "url": "https://amazon-hike.com/"
-        },
-        "url": "https://amazon-hike.com/chapter24/",
-        "inLanguage": "zh-Hant"
+        "@type": "ListItem",
+        "position": 1,
+        "name": "亞馬遜國家山岳協會",
+        "item": "https://amazon-hike.com/"
       },
       {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "亞馬遜國家山岳協會",
-            "item": "https://amazon-hike.com/"
-          },
-          {
-            "@type": "ListItem",
-            "position": 2,
-            "name": "登山全域乾燥管理實務教案",
-            "item": "https://amazon-hike.com/chapter24/"
-          }
-        ]
+        "@type": "ListItem",
+        "position": 2,
+        "name": "登山全域乾燥管理實務教案",
+        "item": "https://amazon-hike.com/chapter24/"
       }
     ]
-    </script>
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "亞馬遜國家山岳協會",
+    "url": "https://amazon-hike.com/"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "帳篷反潮怎麼辦？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "保持通風、隔離濕裝備，濕衣不敞開放在帳內。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "睡袋濕了怎麼救？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "先保暖防失溫，評估乾燥核心是否失守，必要時撤退。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "可以在前庭煮飯嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "優先帳外通風處；前庭須最大通風、全程看管，防一氧化碳。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "雨衣內層濕掉正常嗎？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "淋久還是會濕，配速與減衣預防內部濕。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "防水袋要捲幾折？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "至少捲 3 到 4 折，睡袋乾衣獨立密封。"
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "如何預防失溫？",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "守住乾燥核心，濕了主動說，及早換乾衣保暖。"
+        }
+      }
+    ]
+  }
+]
+</script>
   </head>
   <body class="bg-[#0a1510] text-[#f0f6f2] font-sans antialiased selection:bg-[#22c55e]/30 selection:text-white">
-    <div id="root">
-      <!-- Prerender placeholder: postbuild prerender script injects full static semantic HTML here -->
-      <noscript>
-        <div style="padding: 2rem; max-width: 800px; margin: 0 auto; color: #f0f6f2; background: #0a1510;">
-          <h1>登山全域乾燥管理實務教案｜亞馬遜國家山岳協會</h1>
-          <p>亞馬遜國家山岳協會官方登山全域乾燥管理實務教案，包含 34 章乾燥管理原則、10 大實戰情境演練與多日水分帳本管理主控台。請啟用 JavaScript 以獲得完整互動體驗。</p>
-          <p>官方首頁：<a href="https://amazon-hike.com/" style="color: #4ade80;">亞馬遜國家山岳協會</a></p>
-        </div>
-      </noscript>
-    </div>
+    <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
