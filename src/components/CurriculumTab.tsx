@@ -122,6 +122,11 @@ export const CurriculumTab: React.FC = () => {
                 </a>
               </div>
 
+              <figure className="overflow-hidden rounded-xl border border-[#1e3b30]">
+                <img src={chapter.image} alt={chapter.imageAlt} loading="lazy" className="w-full h-auto aspect-video object-cover" />
+                <figcaption className="px-4 py-2 text-xs text-[#9ab3a6] bg-[#0a1510]">{chapter.imageAlt}</figcaption>
+              </figure>
+
               {/* Subsections: semantic <h3> and <p> */}
               <div className="grid grid-cols-1 gap-4">
                 {/* Scenario */}
