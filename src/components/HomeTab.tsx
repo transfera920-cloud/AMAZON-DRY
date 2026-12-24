@@ -22,6 +22,7 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onNavigate }) => {
           <h1 className="font-serif-tc text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
             登山全域乾燥管理實務教案
           </h1>
+          <p className="text-lg font-bold text-[#4ade80]">登山乾燥怎麼做？下雨天保持全身乾燥的穿法與打包</p>
 <div className="text-sm text-[#9ab3a6] space-y-2">
 <p>林裕彥（亞馬遜國家山岳協會領隊）整理｜更新日期：<time dateTime="2026-12-13">2026-12-13</time></p>
 <details><summary className="cursor-pointer text-[#4ade80]">作者經歷與資格</summary>
