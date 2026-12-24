@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CHAPTERS } from '../data/chapters';
+import { DRY_ANNOTATIONS } from '../data/annotations';
 import { BookOpen, CheckCircle, AlertCircle, ArrowUpRight, Search, Filter } from 'lucide-react';
 
 export const CurriculumTab: React.FC = () => {
@@ -121,6 +122,22 @@ export const CurriculumTab: React.FC = () => {
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
+
+              {(() => { const ann = DRY_ANNOTATIONS[chapter.id]; const tagY = [8, 28, 48]; return (
+              <figure className="dry-figure">
+                <img src={chapter.image} alt={chapter.imageAlt} loading="lazy" />
+                {ann && (<>
+                <svg viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">
+                  {ann.tags.map((t, i) => (
+                    <polyline key={t.text} points={`67,${((tagY[i] + 11.5) * 0.5625).toFixed(1)} 56,${((tagY[i] + 11.5) * 0.5625).toFixed(1)} ${t.tx},${(t.ty * 0.5625).toFixed(1)}`} />
+                  ))}
+                </svg>
+                {ann.tags.map((t, i) => (
+                  <span key={t.text} className="dry-tag" style={{ left: '67.5%', top: `${tagY[i]}%` }}><b>{i + 1}</b>{t.text}</span>
+                ))}
+                <figcaption className="dry-caption">{ann.caption}</figcaption>
+                </>)}
+              </figure> ); })()}
 
               {/* Subsections: semantic <h3> and <p> */}
               <div className="grid grid-cols-1 gap-4">

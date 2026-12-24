@@ -17,6 +17,8 @@ export interface Chapter {
   number: number;
   title: string;
   category: string;
+  image: string;
+  imageAlt: string;
   scenario: string;
   why: string;
   action: string;
