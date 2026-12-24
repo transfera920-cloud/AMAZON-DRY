@@ -93,6 +93,7 @@ const prerenderHtml = `
                 <div class="space-y-1">
                   <h3 class="text-xs font-bold text-[#4ade80]">【實際作法】</h3>
                   <p class="text-sm text-[#f0f6f2] font-medium">${ch.action}</p>
+                  ${ch.details ? `<ul>${ch.details.map((d) => `<li>${d}</li>`).join('')}</ul>` : ''}
                 </div>
                 ${
                   ch.correct

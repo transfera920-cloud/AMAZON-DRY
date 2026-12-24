@@ -22,6 +22,7 @@ export interface Chapter {
   action: string;
   correct?: string;
   wrong?: string;
+  details?: string[];
 }
 
 export interface ScenarioQuestion {

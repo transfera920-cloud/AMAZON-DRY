@@ -152,6 +152,11 @@ export const CurriculumTab: React.FC = () => {
                   <p className="text-sm text-[#f0f6f2] font-medium leading-relaxed">
                     {chapter.action}
                   </p>
+                  {chapter.details && (
+                    <ul className="list-disc pl-5 pt-2 space-y-1.5 text-sm text-[#f0f6f2] leading-relaxed">
+                      {chapter.details.map((d) => <li key={d}>{d}</li>)}
+                    </ul>
+                  )}
                 </div>
 
                 {/* Specific correct/wrong blocks for Chapter 4 and Chapter 12 */}

@@ -591,7 +591,7 @@ export const DashboardTab: React.FC = () => {
                     }
                     className="rounded text-[#16a34a]"
                   />
-                  <span>手套防水且袖口內藏，維持末梢知覺</span>
+                  <span>手套防水，且依手勢決定與袖口誰包誰，維持末梢知覺</span>
                 </label>
               </div>
 
