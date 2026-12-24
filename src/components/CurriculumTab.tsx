@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { CHAPTERS } from '../data/chapters';
-import { ChapterDiagram } from './ChapterDiagram';
 import { BookOpen, CheckCircle, AlertCircle, ArrowUpRight, Search, Filter } from 'lucide-react';
 
 export const CurriculumTab: React.FC = () => {
@@ -122,8 +121,6 @@ export const CurriculumTab: React.FC = () => {
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
-
-              <ChapterDiagram id={chapter.id} />
 
               {/* Subsections: semantic <h3> and <p> */}
               <div className="grid grid-cols-1 gap-4">
