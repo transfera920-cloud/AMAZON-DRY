@@ -122,7 +122,7 @@ export const CHAPTERS: Chapter[] = [
     number: 11,
     title: '休息篇：短暫休息（10-15分鐘）的即時防風與微蒸發保溫',
     image: '/chapter24/images/ch-11.jpg',
-    imageAlt: '穿登山長褲的登山者在山徑休息時即時穿上防風外套保溫',
+    imageAlt: '步驟二休息先通風後覺得冷，穿登山長褲的登山者在霧雨風口穿上防風外套，背包已下放在一旁',
     category: '動態調控',
     scenario: '隊伍在風口停下吃午餐，隊員一卸下背包坐在石頭上吹風，3 分鐘內體表發冷開始打冷顫。',
     why: '運動停止後人體新陳代謝產熱立即驟降 80%，而貼身微濕排汗層在冷風吹拂下加速蒸發吸熱。',
@@ -130,7 +130,7 @@ export const CHAPTERS: Chapter[] = [
     extra: {
       title: '沒下雨的休息，先下背包讓背部吹乾',
       image: '/chapter24/images/ch-11-rest.jpg',
-      imageAlt: '沒下雨的休息點，登山者先下背包，背部底層微濕靠通風吹乾',
+      imageAlt: '步驟一沒下雨的休息點，登山者先下背包，背部底層微濕靠通風吹乾，外套拿在手上尚未穿，覺得冷再穿',
       annotationId: 'ch-11-rest',
       paragraphs: [
         '沒有下雨的時候，休息就是要下背包。背包不下，背部就一直悶著；如果不打算下背包，那就繼續走，不用停。',
