@@ -25,6 +25,13 @@ export interface Chapter {
   correct?: string;
   wrong?: string;
   details?: string[];
+  extra?: {
+    title: string;
+    image: string;
+    imageAlt: string;
+    annotationId: string;
+    paragraphs: string[];
+  };
 }
 
 export interface ScenarioQuestion {

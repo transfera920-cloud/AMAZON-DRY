@@ -3,6 +3,40 @@ import { CHAPTERS } from '../data/chapters';
 import { DRY_ANNOTATIONS } from '../data/annotations';
 import { BookOpen, CheckCircle, AlertCircle, ArrowUpRight, Search, Filter } from 'lucide-react';
 
+const DryFigure: React.FC<{ image: string; imageAlt: string; annotationId: string }> = ({ image, imageAlt, annotationId }) => {
+  const ann = DRY_ANNOTATIONS[annotationId];
+  const n = ann ? ann.tags.length : 3;
+  const tagY = n <= 3 ? [8, 28, 48] : Array.from({ length: n }, (_, i) => 3 + i * (64 / (n - 1)));
+  const tagX = (t: { x?: number }) => t.x ?? 67.5;
+  const tagTop = (t: { y?: number }, i: number) => t.y ?? tagY[i];
+  return (
+    <figure className="dry-figure">
+      <img src={image} alt={imageAlt} loading="lazy" />
+      {ann && (<>
+      <svg viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">
+        {ann.tags.map((t, i) => (
+          <polyline key={t.text} points={t.x === undefined ? `67,${((tagY[i] + 11.5) * 0.5625).toFixed(1)} 56,${((tagY[i] + 11.5) * 0.5625).toFixed(1)} ${t.tx},${(t.ty * 0.5625).toFixed(1)}` : `${tagX(t) - 0.5},${((tagTop(t, i) + 5) * 0.5625).toFixed(1)} ${t.tx},${(t.ty * 0.5625).toFixed(1)}`} />
+        ))}
+      </svg>
+      {ann.tags.map((t, i) => (
+        <span key={t.text} className="dry-tag" style={{ left: `${tagX(t)}%`, top: `${tagTop(t, i)}%` }}><b>{i + 1}</b>{t.text}</span>
+      ))}
+      <figcaption className="dry-caption">{ann.caption}</figcaption>
+      </>)}
+    </figure>
+  );
+};
+
+const renderInlineLinks = (text: string) =>
+  text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    return m ? (
+      <a key={i} href={m[2]} className="text-[#4ade80] underline underline-offset-2 hover:text-white">{m[1]}</a>
+    ) : (
+      <React.Fragment key={i}>{part}</React.Fragment>
+    );
+  });
+
 export const CurriculumTab: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('全部');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -123,21 +157,7 @@ export const CurriculumTab: React.FC = () => {
                 </a>
               </div>
 
-              {(() => { const ann = DRY_ANNOTATIONS[chapter.id]; const tagY = [8, 28, 48]; return (
-              <figure className="dry-figure">
-                <img src={chapter.image} alt={chapter.imageAlt} loading="lazy" />
-                {ann && (<>
-                <svg viewBox="0 0 100 56.25" preserveAspectRatio="none" aria-hidden="true">
-                  {ann.tags.map((t, i) => (
-                    <polyline key={t.text} points={`67,${((tagY[i] + 11.5) * 0.5625).toFixed(1)} 56,${((tagY[i] + 11.5) * 0.5625).toFixed(1)} ${t.tx},${(t.ty * 0.5625).toFixed(1)}`} />
-                  ))}
-                </svg>
-                {ann.tags.map((t, i) => (
-                  <span key={t.text} className="dry-tag" style={{ left: '67.5%', top: `${tagY[i]}%` }}><b>{i + 1}</b>{t.text}</span>
-                ))}
-                <figcaption className="dry-caption">{ann.caption}</figcaption>
-                </>)}
-              </figure> ); })()}
+              <DryFigure image={chapter.image} imageAlt={chapter.imageAlt} annotationId={chapter.id} />
 
               {/* Subsections: semantic <h3> and <p> */}
               <div className="grid grid-cols-1 gap-4">
@@ -201,6 +221,18 @@ export const CurriculumTab: React.FC = () => {
                   </div>
                 )}
               </div>
+
+              {chapter.extra && (
+                <div className="space-y-4">
+                  <h3 className="font-serif-tc text-lg sm:text-xl font-bold text-white tracking-wide">{chapter.extra.title}</h3>
+                  <DryFigure image={chapter.extra.image} imageAlt={chapter.extra.imageAlt} annotationId={chapter.extra.annotationId} />
+                  <div className="space-y-3">
+                    {chapter.extra.paragraphs.map((para) => (
+                      <p key={para} className="text-sm text-[#f0f6f2] leading-relaxed">{renderInlineLinks(para)}</p>
+                    ))}
+                  </div>
+                </div>
+              )}
             </section>
           );
         })}

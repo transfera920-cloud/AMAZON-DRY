@@ -1,17 +1,18 @@
-export interface DryTag { text: string; tx: number; ty: number }
+export interface DryTag { text: string; tx: number; ty: number; x?: number; y?: number }
 export interface DryAnnotation { caption: string; tags: DryTag[] }
 export const DRY_ANNOTATIONS: Record<string, DryAnnotation> = {
   'ch-01': { caption: '雨霧中全身濕透、抱臂縮身，冷的來源是濕與風，不是單純氣溫低', tags: [{ text: '雨衣濕透水珠', tx: 36, ty: 48 }, { text: '抱臂發抖', tx: 25, ty: 64 }, { text: '風吹衣角', tx: 18, ty: 82 }] },
   'ch-02': { caption: '乾睡袋密封留在內帳，濕雨衣與濕鞋留在前庭，乾濕不混區', tags: [{ text: '內帳乾睡袋密封袋', tx: 35, ty: 45 }, { text: '前庭濕雨衣', tx: 37, ty: 71 }, { text: '前庭濕鞋', tx: 26, ty: 76 }] },
-  'ch-03': { caption: '背包外層已濕，裡面睡袋與衣物靠分裝防水袋各自保持乾燥', tags: [{ text: '背包外層水珠', tx: 11, ty: 50 }, { text: '內部防水袋', tx: 43, ty: 44 }, { text: '分裝衣物袋', tx: 31, ty: 70 }] },
+  'ch-03': { caption: '上下分層、重物貼背，香菇袋包住全部內容物', tags: [{ text: '上方輕便衣物', tx: 40, ty: 28, x: 67.5, y: 8 }, { text: '中層重物貼背', tx: 44, ty: 58, x: 67.5, y: 46 }, { text: '底部睡袋', tx: 41, ty: 82, x: 67.5, y: 64 }, { text: '外袋快速取用', tx: 21, ty: 66, x: 67.5, y: 82 }, { text: '香菇袋防水層', tx: 40, ty: 42, x: 67.5, y: 27 }] },
   'ch-04': { caption: '雙手把防水袋口捲折排氣再扣緊，密封靠捲折次數，不靠拉鍊', tags: [{ text: '袋口捲折', tx: 38, ty: 35 }, { text: '側邊扣具', tx: 59, ty: 48 }, { text: '袋身水珠皺褶', tx: 24, ty: 70 }] },
   'ch-05': { caption: '行進間拉開外套散熱，寧可微冷，也不要讓汗水浸濕底層', tags: [{ text: '拉鍊通風', tx: 36, ty: 28 }, { text: '底層微濕', tx: 40, ty: 40 }, { text: '霧中山徑', tx: 32, ty: 52 }] },
   'ch-06': { caption: '腋下與胸前通風口全開，讓熱氣有路可走，不必脫掉雨衣', tags: [{ text: '腋下拉鍊', tx: 44, ty: 36 }, { text: '胸前通風', tx: 48, ty: 48 }, { text: '水珠皺褶', tx: 40, ty: 60 }] },
   'ch-07': { caption: '穿齊雨衣雨褲穿越比人高的箭竹，擋下葉面刷落的露水', tags: [{ text: '箭竹露水', tx: 36, ty: 30 }, { text: '雨衣雨褲', tx: 36, ty: 48 }, { text: '撥竹前行', tx: 32, ty: 62 }] },
-  'ch-08': { caption: '暴雨中袖口壓住手套不留縫隙，雨水順著袖口外側流走', tags: [{ text: '防水手套', tx: 30, ty: 40 }, { text: '袖口覆蓋', tx: 34, ty: 52 }, { text: '暴雨水珠', tx: 26, ty: 64 }] },
+  'ch-08': { caption: '袖口朝下雨袖蓋手套；持登山杖袖口朝上，手套套雨袖防倒灌', tags: [{ text: '雨袖蓋手套', tx: 25, ty: 62, x: 1.5, y: 3 }, { text: '手套套雨袖防倒灌', tx: 68, ty: 52, x: 51.5, y: 3 }] },
   'ch-09': { caption: '雨褲外蓋、綁腿在內，形成向下排水的屋簷結構', tags: [{ text: '雨褲蓋在外', tx: 36.5, ty: 43.6 }, { text: '綁腿固定鞋上', tx: 41.5, ty: 64.9 }, { text: '水往下流出', tx: 30, ty: 82.7 }] },
   'ch-10': { caption: '雨中背包套上雨罩，頂部露出內層防水袋一角，雙層防水', tags: [{ text: '雨罩', tx: 24, ty: 37 }, { text: '內層防水袋', tx: 28, ty: 25 }, { text: '雨中背包', tx: 20, ty: 49 }] },
-  'ch-11': { caption: '山徑休息即時穿上防風外套，背包與登山杖放在一旁', tags: [{ text: '休息即穿衣', tx: 26, ty: 23 }, { text: '防風外套', tx: 30, ty: 35 }, { text: '背包放一旁', tx: 22, ty: 47 }] },
+  'ch-11': { caption: '山徑休息即時穿上防風外套，穿登山長褲，背包與登山杖放在一旁', tags: [{ text: '休息即穿衣', tx: 26, ty: 42 }, { text: '防風外套', tx: 31, ty: 24 }, { text: '背包放一旁', tx: 14, ty: 64 }] },
+  'ch-11-rest': { caption: '沒下雨的休息，先下背包讓背部吹乾；微熱時處理，不要累積到濕透', tags: [{ text: '背部通風吹乾', tx: 19.5, ty: 41 }, { text: '微熱就處理不累積', tx: 19.5, ty: 63 }, { text: '休息先下背包', tx: 38, ty: 82 }] },
   'ch-12': { caption: '抵達營地先完成外帳，未打開的背包仍完整放在帳邊', tags: [{ text: '先搭外帳', tx: 42, ty: 30 }, { text: '背包未打開', tx: 46, ty: 42 }, { text: '抵達營地', tx: 38, ty: 54 }] },
   'ch-13': { caption: '暴雨中兩人迅速拉起外帳，地面積水與雨線明顯', tags: [{ text: '暴雨', tx: 35, ty: 18 }, { text: '兩人拉外帳', tx: 39, ty: 30 }, { text: '雨勢明顯', tx: 31, ty: 42 }] },
   'ch-14': { caption: '濕背包、雨衣與泥鞋留在前庭，內帳門拉起隔開乾濕', tags: [{ text: '濕裝備留前庭', tx: 26, ty: 56 }, { text: '內帳門拉起', tx: 30, ty: 68 }, { text: '乾濕分界', tx: 22, ty: 80 }] },
@@ -30,9 +31,9 @@ export const DRY_ANNOTATIONS: Record<string, DryAnnotation> = {
   'ch-27': { caption: '濕手與滴水雨衣就在乾睡袋上方，一碰就可能交叉污染', tags: [{ text: '濕手', tx: 26, ty: 46 }, { text: '乾睡袋', tx: 30, ty: 58 }, { text: '雨衣滴水', tx: 22, ty: 70 }] },
   'ch-28': { caption: '碰睡袋前先用小毛巾擦乾雙手，確認乾爽再接觸乾裝備', tags: [{ text: '擦乾雙手', tx: 25, ty: 40 }, { text: '小毛巾', tx: 29, ty: 52 }, { text: '乾睡袋', tx: 21, ty: 64 }] },
   'ch-29': { caption: '受潮衣物攤開檢查並與乾裝備分堆，避免濕氣擴散', tags: [{ text: '受潮衣物', tx: 39, ty: 36 }, { text: '乾裝備', tx: 43, ty: 48 }, { text: '分堆隔離', tx: 35, ty: 60 }] },
-  'ch-30': { caption: '清晨雨中先把睡袋裝進防水袋，再收濕帳，乾的先隔離', tags: [{ text: '雨中拔營', tx: 32, ty: 30 }, { text: '睡袋先裝', tx: 36, ty: 42 }, { text: '防水袋', tx: 28, ty: 54 }] },
-  'ch-31': { caption: '濕外帳塞背包外側網袋滴水，內部防水袋裡的睡袋保持乾燥', tags: [{ text: '濕外帳外置', tx: 43, ty: 42 }, { text: '網袋滴水', tx: 47, ty: 54 }, { text: '乾睡袋隔離', tx: 39, ty: 66 }] },
+  'ch-30': { caption: '雨中拔營先在帳內把睡袋裝進防水袋封好，背包放前庭，最後才拆外帳', tags: [{ text: '帳內收睡袋', tx: 53, ty: 52 }, { text: '防水袋封好', tx: 55, ty: 64 }, { text: '背包前庭香菇袋', tx: 18, ty: 46 }] },
+  'ch-31': { caption: '濕外帳塞背包外側網袋滴水，包內香菇袋防水層包住乾睡袋與衣物', tags: [{ text: '濕外帳外置', tx: 30, ty: 60 }, { text: '網袋滴水', tx: 27, ty: 84 }, { text: '香菇袋包乾裝備', tx: 29, ty: 26 }] },
   'ch-32': { caption: '領隊逐項摸查睡袋與防水袋乾燥狀態，並記錄水分帳本', tags: [{ text: '水分帳本', tx: 29, ty: 38 }, { text: '裝備檢查', tx: 33, ty: 50 }, { text: '筆記記錄', tx: 25, ty: 62 }] },
   'ch-33': { caption: '浸濕睡袋攤開擰水，旁邊備用乾衣與保暖層已分開備妥', tags: [{ text: '睡袋浸濕', tx: 16, ty: 26 }, { text: '擰水處理', tx: 20, ty: 38 }, { text: '備用乾衣', tx: 12, ty: 50 }] },
-  'ch-34': { caption: '領隊蹲下逐一打開隊員背包檢查防水打包，紀律先於裝備', tags: [{ text: '營地整隊', tx: 25, ty: 44 }, { text: '逐一查包', tx: 29, ty: 56 }, { text: '防水打包', tx: 25, ty: 68 }] },
+  'ch-34': { caption: '領隊逐一打開隊員背包，檢查香菇袋防水層是否包住乾裝備，紀律先於裝備', tags: [{ text: '營地整隊', tx: 58, ty: 30 }, { text: '逐一查包', tx: 14, ty: 42 }, { text: '香菇袋防水層', tx: 31, ty: 55 }] },
 };
