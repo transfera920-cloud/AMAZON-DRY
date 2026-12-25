@@ -22,15 +22,15 @@ export const HomeTab: React.FC<HomeTabProps> = ({ onNavigate }) => {
           <h1 className="font-serif-tc text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
             登山全域乾燥管理實務教案
           </h1>
-          <p className="text-lg font-bold text-[#4ade80]">登山乾燥怎麼做？下雨天保持全身乾燥的穿法與打包</p>
+          <p className="text-lg font-bold text-[#4ade80]">登山怎麼保持乾燥？衣服濕了怎麼辦、汗濕怎麼辦與防水打包</p>
 <div className="text-sm text-[#9ab3a6] space-y-2">
-<p>林裕彥（亞馬遜國家山岳協會領隊）整理｜更新日期：<time dateTime="2026-12-13">2026-12-13</time></p>
+<p>林裕彥（亞馬遜國家山岳協會領隊）整理｜更新日期：<time dateTime="2026-12-25">2026-12-25</time></p>
 <details><summary className="cursor-pointer text-[#4ade80]">作者經歷與資格</summary>
 <div className="mt-2 space-y-2"><p>本專區由亞馬遜國家山岳協會領隊林裕彥整理。</p><p>林裕彥擁有超過 10 年的登山帶隊經驗，帶隊路線涵蓋入門百岳、進階百岳、百岳長程縱走，以及多條高難度極端路線與探勘路線，個人百岳不重複完登次數達 3 次。</p><p>專業資格與訓練包括：</p><ul className="list-disc pl-5"><li>山域嚮導專業人員證書：運動部全民運動署核發，證書編號 114TG040046，有效期限至民國 118 年 10 月 30 日。</li><li>基本救命術（BLS）：中華民國紅十字會訓練認證。</li><li>野外進階急救訓練（WAFA）：台灣野外地區緊急救護協會頒發，證書編號 WAFA115026，有效期限至民國 118 年 3 月 24 日。</li></ul><p>本專區內容結合多年實際帶隊經驗、山域安全管理、路線實務與專業訓練，提供登山知識、風險辨識及安全管理等資訊，作為山友規劃行程與提升登山能力的參考。</p></div></details>
 </div>
 
           <p className="text-base sm:text-lg text-[#9ab3a6] leading-relaxed max-w-3xl">
-            高山失溫的真凶是「濕」而非「冷」。本教案由亞馬遜國家山岳協會制定，涵蓋登山行進防線、營地乾燥分區（Z/A/B/C/D）、水分帳本、裝備防潮與防污染解除實務，確保多日縱走極致乾爽與安全。
+            高山失溫的真凶是「濕」而非「冷」，乾燥不只雨天的事：汗濕、底層衣濕、裝備受潮一樣會失溫。登山怎麼保持乾燥、登山衣服濕了怎麼辦、汗濕怎麼辦，先記住爬山不能穿棉，再靠背包防水打包與香菇袋守住睡袋乾衣，睡袋濕了怎麼辦、登山防水袋怎麼用本頁都有領隊現場答案。原則是完全乾燥一滴不能有、吸水層不外露、帽子戴雨帽外面、雨衣內脫一件收防水袋、極慢移動，休息下背包通風；雨天登山怎麼保持乾燥也在領隊現場與下方問答完整說明。本教案涵蓋登山行進防線、營地乾燥分區（Z/A/B/C/D）、水分帳本與裝備防潮。
           </p>
 
           <div className="pt-2 flex flex-wrap items-center gap-3">

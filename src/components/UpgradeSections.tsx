@@ -1,1 +1,23 @@
-export function SummaryField(){return(<section className="max-w-4xl mx-auto px-4 py-6"><h2>領隊現場</h2><p>乾燥不是靠一件防水衣，而是靠分區、隔離、操作與決策。寧冷勿汗，提早通風。睡袋乾衣是 Zone Z 絕對乾燥，三層防護，手濕不碰。黃金 5 分鐘先搭外帳、濕裝備留前庭、擦乾換乾衣、最後取睡袋。前庭炊事保持最大通風，防一氧化碳，封閉帳篷內不用爐具。乾燥核心失守就撤退評估。</p><h2>常見問題</h2><details className="border-b border-[#1e3b30] py-2"><summary className="cursor-pointer">登山怎麼保持乾燥？</summary><p className="mt-2">登山乾燥的重點是分區打包、雨具正確覆蓋、及早通風減衣。順著水流方向，上游蓋住下游；手套與袖口誰包誰取決於手勢。</p></details><details className="border-b border-[#1e3b30] py-2"><summary className="cursor-pointer">帳篷反潮怎麼辦？</summary><p className="mt-2">保持通風、隔離濕裝備，濕衣不敞開放在帳內。</p></details><details className="border-b border-[#1e3b30] py-2"><summary className="cursor-pointer">睡袋濕了怎麼救？</summary><p className="mt-2">先保暖防失溫，評估乾燥核心是否失守，必要時撤退。</p></details><details className="border-b border-[#1e3b30] py-2"><summary className="cursor-pointer">可以在前庭煮飯嗎？</summary><p className="mt-2">優先帳外通風處；前庭須最大通風、全程看管，防一氧化碳。</p></details><details className="border-b border-[#1e3b30] py-2"><summary className="cursor-pointer">雨衣內層濕掉正常嗎？</summary><p className="mt-2">淋久還是會濕，配速與減衣預防內部濕。</p></details><details className="border-b border-[#1e3b30] py-2"><summary className="cursor-pointer">防水袋要捲幾折？</summary><p className="mt-2">至少捲 3 到 4 折，睡袋乾衣獨立密封。</p></details><details className="border-b border-[#1e3b30] py-2"><summary className="cursor-pointer">如何預防失溫？</summary><p className="mt-2">守住乾燥核心，濕了主動說，及早換乾衣保暖。</p></details><details className="border-b border-[#1e3b30] py-2"><summary className="cursor-pointer">休息時要下背包嗎？</summary><p className="mt-2">要。沒下雨的休息先下背包，讓背部在微熱、只有一點汗時通風吹乾，不要累積到濕透；不下背包多半是揹太重，出發前限重解決。風口冷風強或開始發冷，先下包通風、冷了立刻穿防風外套。</p></details><h2>延伸閱讀</h2><p><a href="/intro">登山入門教學</a>、<a href="/chapter42/">失溫判斷</a>、<a href="/chapter33/">帳篷反潮</a></p></section>)}
+import faqs from '../data/faqs.json';
+
+export function SummaryField() {
+  return (
+    <section className="max-w-4xl mx-auto px-4 py-6">
+      <h2>領隊現場：登山怎麼保持乾燥，衣服濕了怎麼辦</h2>
+      <p>登山乾燥與登山防濕，標準是完全乾燥，一滴都不能有：只要有一滴水就會有第二滴。穿上雨具後，吸水層不外露、也不能靠近雨具邊緣；長袖袖管往內拉，上半身衣物全部紮進雨褲，最常見的疏失是外套比雨衣長。領口同理，帽子戴雨帽外面，不要戴在雨帽裡面，露出的帽沿是吸水層，飽和後往內流。</p>
+      <p>雨衣內最不需要透氣，熱氣是資源，要保住不外洩。穿上雨衣等於多穿一件密不透風的衣服，裡面至少脫一件，脫下的衣服立刻收進防水袋，保住乾衣服；然後以極慢速度移動，稍熱就走更慢，成為溫暖的移動城堡。就算慢到摸黑也是次要，不能失溫優先。登山衣服濕了怎麼辦，先分乾濕、密封隔離，香菇袋怎麼用，記住它是背包內部防水層包住乾裝備，不是外罩。</p>
+      <p>沒下雨的休息，先下背包讓背部通風吹乾，微熱就處理、不累積成濕透；覺得冷再穿外套。不下背包多半是揹太重，出發前限重解決。乾燥不是靠一件防水衣，而是靠分區、隔離、操作與決策；睡袋乾衣絕對乾燥，手濕不碰，乾燥核心失守就撤退評估。</p>
+      <p>乾燥不只防雨，也防汗。汗濕怎麼辦、底層衣濕了怎麼辦，預防要在濕透之前：及早減衣、降配速，休息下背包通風吹乾，微熱就處理、不累積成濕透；到營地換下汗濕底層、密封隔離，換穿乾底層與乾襪，手擦乾才碰乾衣。爬山不能穿棉，棉吸水後含水量大、乾得慢，濕棉貼身吹風最容易帶走體溫；底層選羊毛或化纖排汗材質，濕了也要能隔離、能換。</p>
+      <p>背包防水打包的順序是先分乾濕、再分層：香菇袋是背包內部防水層，包住全部乾裝備並捲邊封好，外面看得到的是背包套，裝備不外掛；打包上下分層，底部睡袋、中層重物貼背、上方輕便衣物、外袋快速取用。登山防水袋怎麼用，睡袋與乾衣各自獨立密封、至少捲 3 到 4 折，濕衣另袋隔離、不碰乾燥核心。睡袋濕了怎麼辦，先保暖防失溫、評估乾燥核心是否失守，失守就撤退評估，不要硬撐過夜。裝備受潮多半來自汗、霧、露水與帳篷反潮：濕裝備隔離通風、手濕不碰乾睡袋乾衣，雨天登山怎麼保持乾燥的完整細則就在上面幾段與下方問答。</p>
+      <h2>常見問題</h2>
+      {faqs.map((f) => (
+        <details key={f.question} className="border-b border-[#1e3b30] py-2">
+          <summary className="cursor-pointer">{f.question}</summary>
+          <p className="mt-2">{f.answer}</p>
+        </details>
+      ))}
+      <h2>延伸閱讀</h2>
+      <p><a href="/intro/">登山入門教學</a>、<a href="/chapter42/">失溫判斷</a>、<a href="/chapter33/">帳篷反潮</a></p>
+    </section>
+  );
+}
